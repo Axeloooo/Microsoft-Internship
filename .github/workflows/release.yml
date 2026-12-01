@@ -16,8 +16,12 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          # semantic-release needs the full history and tags; a shallow clone
+          # makes its git-notes push fail with "missing necessary objects".
+          fetch-depth: 0
       - name: Setup Node.js
-        uses: actions/setup-node@v2
+        uses: actions/setup-node@v4
         with:
           node-version: "lts/*"
       - name: Initialize package.json
